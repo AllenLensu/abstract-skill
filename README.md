@@ -26,7 +26,7 @@ Cursor 需要在界面里导入市场，命令行无法完成：
 2. 选择 From GitHub Repository，填入：`https://github.com/AllenLensu/abstract-skill`
 3. 若使用 Teams / Enterprise，也可以在 Dashboard → Plugins & MCPs 里 Import from a repository
 4. 在 Customize 中安装 `abstract-skill` 插件
-5. 在对话里问：「allen 的插件装好了吗」，应得到固定口令：`abstract-skill OK`
+5. 在对话里明确输入：「abstract-skill 自检」，应得到固定口令：`abstract-skill OK`
 
 本地临时验证也可以把 `plugins/abstract-skill` **复制**（不要用指向仓库外的符号链接）到 `~/.cursor/plugins/local/abstract-skill`，然后执行 Developer: Reload Window。
 
@@ -41,7 +41,7 @@ codex plugin add abstract-skill@abstract-skill
 更新市场：
 
 ```powershell
-codex plugin marketplace upgrade
+codex plugin marketplace upgrade abstract-skill
 ```
 
 也可用本地路径：`codex plugin marketplace add .`
@@ -58,4 +58,4 @@ agy plugin list
 
 ## 验收
 
-三家安装成功后，问「allen 的插件装好了吗」，示例技能 `hello-allen` 应回复 `abstract-skill OK`。
+三家安装成功后，明确输入「abstract-skill 自检」，示例技能 `abstract-skill-selftest` 应回复 `abstract-skill OK`。其他问题不应触发该技能。
