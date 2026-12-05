@@ -1,12 +1,12 @@
 # abstract-skill
 
-![abstract-skill](plugins/abstract-skill/assets/icon.png)
+<img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
 个人 skill 插件市场，当前版本 1.0.3，用来在多台电脑上同步自己的技能。
 
 ## About
 
-这是给自己用的 skill 插件市场，方便在 Cursor、OpenAI Codex 和 Google Antigravity 之间安装同一套技能。仓库请保持私有或仅自用。
+这是给自己用的 skill 插件市场，方便在 Cursor、OpenAI Codex 和 Google Antigravity 之间安装同一套技能。
 
 ## Skills
 
