@@ -11,9 +11,7 @@ metadata:
 
 # Session Handoff
 
-将当前对话整理成供下一个智能体接续的交接文档；按需保存到用户指定位置，写入前脱敏敏感信息，为下一轮推荐应使用的技能，并在新会话中按路径继续。自动加载仅在另行配置并启用钩子时可用。
-
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Respect the configured save location. When no location is configured, use the OS temporary directory, not the current workspace.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it to the configured location; if none is configured, use the OS temporary directory, not the current workspace. Redact sensitive information before writing, recommend the skills that should be used in the next session, and continue from that path in the new session. Automatic loading is only available if hooks are separately configured and enabled.
 
 Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
 
@@ -50,7 +48,7 @@ See [references/configuration.md](references/configuration.md) for the full conf
 
 ## Output Path
 
-Run the bundled Python generator from the real project or Git worktree directory. Use a redacted goal. Resolve the script relative to this skill directory (the folder that contains this SKILL.md), not `~/.codex/skills`. 脚本路径为本 SKILL.md 所在目录下的 `scripts/`。On Windows PowerShell:
+Run the bundled Python generator from the real project or Git worktree directory. Use a redacted goal. Resolve the script relative to this skill directory (the folder that contains this SKILL.md), not `~/.codex/skills`. The scripts live in the `scripts/` directory next to this SKILL.md. On Windows PowerShell:
 
 `powershell
 python -B "<skill-root>\scripts\handoff_template_generator.py" --goal "Next session goal" --print-path-only
