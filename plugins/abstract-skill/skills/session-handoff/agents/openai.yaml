@@ -1,0 +1,3 @@
+interface:
+  display_name: "Session Handoff · 会话交接"
+  short_description: "把当前对话整理成交接文档，供下一个智能体接着做"

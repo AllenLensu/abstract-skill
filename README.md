@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.4，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.5，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -12,8 +12,9 @@
 
 | Skill | 说明 |
 | :--- | :--- |
-| [bstract-skill-selftest](plugins/abstract-skill/skills/abstract-skill-selftest) | 仅当明确输入「abstract-skill 自检」时使用，用于确认插件已加载。应只回复 `abstract-skill OK`。其他问题不要触发。 |
-| [grill-me](plugins/abstract-skill/skills/grill-me) | 通过分轮追问检验计划、设计或决策，澄清假设、依赖和取舍。触发：grill me、拷问方案、深挖想法或做决策压力测试。 |
+| [`abstract-skill-selftest`](plugins/abstract-skill/skills/abstract-skill-selftest) | 仅当明确输入「abstract-skill 自检」时使用，用于确认插件已加载。应只回复 `abstract-skill OK`。其他问题不要触发。 |
+| [`grill-me`](plugins/abstract-skill/skills/grill-me) | 通过分轮追问检验计划、设计或决策，澄清假设、依赖和取舍。触发：grill me、拷问方案、深挖想法或做决策压力测试。 |
+| [`session-handoff`](plugins/abstract-skill/skills/session-handoff) | 把当前对话整理成交接文档，供下一个智能体接着做。触发：hand this off、handoff doc、交接、写份 handoff、给下一个会话做摘要、先停在这里、明天再继续。 |
 
 ## Installation
 
