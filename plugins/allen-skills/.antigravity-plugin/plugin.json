@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "allen-skills",
+  "displayName": "Allen Skills",
+  "version": "1.0.0",
+  "description": "Personal skills for local Antigravity use.",
+  "author": { "name": "Allen" }
+}
