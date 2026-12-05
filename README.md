@@ -1,61 +1,81 @@
 # abstract-skill
 
-个人私用的 skill 插件仓库，用来在多台电脑上给 Cursor、OpenAI Codex、Google Antigravity 安装同一套技能。
+![abstract-skill](plugins/abstract-skill/assets/icon.png)
 
-**仅供自己使用，不要公开此仓库。**
+个人 skill 插件市场，当前版本 1.0.3，用来在多台电脑上同步自己的技能。
 
-## 目录结构
+## About
 
-- `.cursor-plugin/marketplace.json`：Cursor 市场清单
-- `.agents/plugins/marketplace.json`：Codex 市场清单
-- `plugins/abstract-skill/`：唯一插件包
-  - `plugin.json`：Agent Plugins 标准清单（Cursor 与 Codex 共用）
-  - `.cursor-plugin/plugin.json`：供 Cursor 市场解析
-  - `.antigravity-plugin/plugin.json`：Antigravity 清单
-  - `skills/<name>/SKILL.md`：三家共用的技能目录
+这是给自己用的 skill 插件市场，方便在 Cursor、OpenAI Codex 和 Google Antigravity 之间安装同一套技能。仓库请保持私有或仅自用。
 
-## 在本机安装
+## Skills
 
-先把本仓库 clone 或同步到本地。下面以仓库根目录为当前目录。
+| Skill | 说明 |
+| :--- | :--- |
+| [`abstract-skill-selftest`](plugins/abstract-skill/skills/abstract-skill-selftest) | 仅当明确输入「abstract-skill 自检」时使用，用于确认插件已加载。应只回复 `abstract-skill OK`。其他问题不要触发。 |
 
-### Cursor
-
-Cursor 需要在界面里导入市场，命令行无法完成：
-
-1. 打开 Cursor，进入 Customize
-2. 选择 From GitHub Repository，填入：`https://github.com/AllenLensu/abstract-skill`
-3. 若使用 Teams / Enterprise，也可以在 Dashboard → Plugins & MCPs 里 Import from a repository
-4. 在 Customize 中安装 `abstract-skill` 插件
-5. 在对话里明确输入：「abstract-skill 自检」，应得到固定口令：`abstract-skill OK`
-
-本地临时验证也可以把 `plugins/abstract-skill` **复制**（不要用指向仓库外的符号链接）到 `~/.cursor/plugins/local/abstract-skill`，然后执行 Developer: Reload Window。
+## Installation
 
 ### Codex
 
 ```powershell
 codex plugin marketplace add AllenLensu/abstract-skill
-codex plugin marketplace list
 codex plugin add abstract-skill@abstract-skill
 ```
 
-更新市场：
+如果 GitHub HTTPS 连不上（本机曾出现 `github.com:443` 失败），改用 SSH：
+
+```powershell
+codex plugin marketplace add git@github.com:AllenLensu/abstract-skill.git
+codex plugin add abstract-skill@abstract-skill
+```
+
+更新已添加的市场：
 
 ```powershell
 codex plugin marketplace upgrade abstract-skill
 ```
 
-也可用本地路径：`codex plugin marketplace add .`
+若 upgrade 没有把已装插件升到新版本，先卸再装：
+
+```powershell
+codex plugin remove abstract-skill@abstract-skill
+codex plugin add abstract-skill@abstract-skill
+```
 
 ### Antigravity
 
-Antigravity 没有自定义市场清单，直接安装插件目录：
+插件在仓库子目录，需要带上插件路径，不能只写仓库根 URL：
 
 ```powershell
-agy plugin validate .\plugins\abstract-skill
-agy plugin install .\plugins\abstract-skill
-agy plugin list
+agy plugin install https://github.com/AllenLensu/abstract-skill/tree/main/plugins/abstract-skill
 ```
+
+若没有覆盖升级，先卸载再安装：
+
+```powershell
+agy plugin uninstall abstract-skill
+agy plugin install https://github.com/AllenLensu/abstract-skill/tree/main/plugins/abstract-skill
+```
+
+也可安装本地目录：
+
+```powershell
+agy plugin install C:\Users\lensu\OneDrive\Project\abstract-skill\plugins\abstract-skill
+```
+
+### Cursor
+
+目前已验证的方式是在界面里导入：
+
+1. 打开 Cursor，进入 Customize
+2. 选择 From GitHub Repository
+3. 填入：`https://github.com/AllenLensu/abstract-skill`
+4. 安装 `abstract-skill` 插件（用户范围即可）
+5. 如有需要，执行 Developer: Reload Window
+
+本地临时验证可以把 `plugins/abstract-skill` **复制**（不要用指向仓库外的符号链接）到 `~/.cursor/plugins/local/abstract-skill`，然后 Reload Window。
 
 ## 验收
 
-三家安装成功后，明确输入「abstract-skill 自检」，示例技能 `abstract-skill-selftest` 应回复 `abstract-skill OK`。其他问题不应触发该技能。
+安装成功后，在对话里明确输入「abstract-skill 自检」，应得到：`abstract-skill OK`。
