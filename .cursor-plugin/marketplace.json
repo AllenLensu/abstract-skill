@@ -1,15 +1,15 @@
 {
-  "name": "allen-skills",
+  "name": "abstract-skill",
   "owner": { "name": "Allen" },
   "metadata": {
     "description": "Personal skill plugins",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
-      "name": "allen-skills",
-      "source": "allen-skills",
+      "name": "abstract-skill",
+      "source": "abstract-skill",
       "description": "Personal skills for Cursor, Codex, and Antigravity"
     }
   ]

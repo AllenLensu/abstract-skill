@@ -1,12 +1,12 @@
 {
-  "name": "allen-skills",
-  "interface": { "displayName": "Allen Skills" },
+  "name": "abstract-skill",
+  "interface": { "displayName": "Abstract Skill" },
   "plugins": [
     {
-      "name": "allen-skills",
+      "name": "abstract-skill",
       "source": {
         "source": "local",
-        "path": "./plugins/allen-skills"
+        "path": "./plugins/abstract-skill"
       },
       "policy": {
         "installation": "AVAILABLE",
