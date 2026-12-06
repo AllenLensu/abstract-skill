@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.12，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.13，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -22,6 +22,7 @@
 | [`renwei-writing`](plugins/abstract-skill/skills/renwei-writing) | 打磨润色时保住人味儿。触发：人味儿写作、打磨文案、润色、帮我改、polish this writing、humanize this text。**双许可**：个人/教育/开源免费；闭源或付费交付需商用许可（见技能内 LICENSE.md）。 |
 | [`stop-that-shit`](plugins/abstract-skill/skills/stop-that-shit) | 完成该完成的活，拦住臆测性防御和范围蔓延。触发：Stop That Shit、别乱加戏、别过度设计、别扩范围。 |
 | [`nothing-design`](plugins/abstract-skill/skills/nothing-design) | 仅在明确要求时应用 Nothing 设计系统。触发：Nothing style、Nothing design、/nothing-design、Nothing 风格、Nothing 设计、应用 Nothing 设计系统。 |
+| [`motion-web`](plugins/abstract-skill/skills/motion-web) | 以动效为先的创意建站与交互编排。触发：motion-web、motion first、animated landing、动效网页、动效建站、高手感动效。**许可**：CC BY-NC 4.0（署名 feitangyuan；非商用；见技能内 LICENSE）。 |
 ## Installation
 
 ### Codex

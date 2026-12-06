@@ -1,7 +1,7 @@
 {
   "name": "abstract-skill",
   "description": "Personal skills",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "author": { "name": "Allen" },
   "logo": "assets/icon.png"
 }
