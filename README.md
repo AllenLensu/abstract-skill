@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.10，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.11，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -20,6 +20,7 @@
 | [`accessibility-review`](plugins/abstract-skill/skills/accessibility-review) | 按 WCAG 2.1 AA 审查设计稿或页面无障碍。触发：无障碍审查、审查无障碍、检查无障碍、audit accessibility、check a11y、is this accessible?。 |
 | [`design-critique`](plugins/abstract-skill/skills/design-critique) | 从易用性、信息层级和一致性做结构化设计点评。触发：设计点评、评审这个设计、点评这个原型图、review this design、critique this mockup。 |
 | [`renwei-writing`](plugins/abstract-skill/skills/renwei-writing) | 打磨润色时保住人味儿。触发：人味儿写作、打磨文案、润色、帮我改、polish this writing、humanize this text。**双许可**：个人/教育/开源免费；闭源或付费交付需商用许可（见技能内 LICENSE.md）。 |
+| [`stop-that-shit`](plugins/abstract-skill/skills/stop-that-shit) | 完成该完成的活，拦住臆测性防御和范围蔓延。触发：Stop That Shit、别乱加戏、别过度设计、别扩范围。 |
 ## Installation
 
 ### Codex
