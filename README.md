@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.7，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.8，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -17,6 +17,7 @@
 | [`session-handoff`](plugins/abstract-skill/skills/session-handoff) | 把当前对话整理成交接文档，供下一个智能体接着做。触发：hand this off、handoff doc、交接、写份 handoff、给下一个会话做摘要、先停在这里、明天再继续。 |
 | [`lieflat-less-ai-tone`](plugins/abstract-skill/skills/lieflat-less-ai-tone) | 清理中文成稿中的 AI 味与模板腔。触发：去 AI 味、降低 AI 感、less AI tone、remove AI taste、de-AI、做成稿清理。 |
 | [`ui-motion-continuity`](plugins/abstract-skill/skills/ui-motion-continuity) | 诊断并改造界面连续性动画。触发：界面连续性动画改造、连续过渡、共享元素转场、shared element transition、UI motion continuity。 |
+| [`accessibility-review`](plugins/abstract-skill/skills/accessibility-review) | 按 WCAG 2.1 AA 审查设计稿或页面无障碍。触发：无障碍审查、审查无障碍、检查无障碍、audit accessibility、check a11y、is this accessible?。 |
 ## Installation
 
 ### Codex
