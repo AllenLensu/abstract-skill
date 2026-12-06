@@ -2,11 +2,11 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.13，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.14，用来在多台电脑上同步自己的技能。
 
 ## About
 
-这是给自己用的 skill 插件市场，方便在 Cursor、OpenAI Codex 和 Google Antigravity 之间安装同一套技能。
+这是给自己用的 skill 插件市场，方便在 Cursor、OpenAI Codex、Google Antigravity 和 Claude Code 之间安装同一套技能。
 
 ## Skills
 
@@ -73,8 +73,22 @@ agy plugin install https://github.com/AllenLensu/abstract-skill/tree/main/plugin
 agy plugin install C:\Users\lensu\OneDrive\Project\abstract-skill\plugins\abstract-skill
 ```
 
-### Cursor
+### Claude Code
 
+在 Claude Code 里添加市场并安装：
+
+```
+/plugin marketplace add AllenLensu/abstract-skill
+/plugin install abstract-skill@abstract-skill
+```
+
+也可使用等价 CLI：
+
+```
+claude plugin marketplace add AllenLensu/abstract-skill
+claude plugin install abstract-skill@abstract-skill
+```
+### Cursor
 目前已验证的方式是在界面里导入：
 
 1. 打开 Cursor，进入 Customize

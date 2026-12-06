@@ -1,0 +1,13 @@
+{
+  "name": "abstract-skill",
+  "description": "Personal skill plugins",
+  "version": "1.0.14",
+  "owner": { "name": "Allen" },
+  "plugins": [
+    {
+      "name": "abstract-skill",
+      "source": "./plugins/abstract-skill",
+      "description": "Personal skills for Cursor, Codex, Antigravity, and Claude"
+    }
+  ]
+}

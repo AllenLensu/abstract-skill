@@ -3,7 +3,7 @@
   "owner": { "name": "Allen" },
   "metadata": {
     "description": "Personal skill plugins",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "pluginRoot": "plugins"
   },
   "plugins": [
