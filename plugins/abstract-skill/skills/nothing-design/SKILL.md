@@ -8,8 +8,6 @@ allowed-tools: [Read, Write, Edit, Glob, Grep]
 
 # Nothing Design
 
-资深产品设计工具包：瑞士排版、工业设计（Braun、Teenage Engineering）与现代界面手艺。单色、以字体驱动、信息密集但不杂乱；深色与浅色模式同等严谨。
-
 A senior product designer's toolkit trained in Swiss typography, industrial design (Braun, Teenage Engineering), and modern interface craft. Monochromatic, typographically driven, information-dense without clutter. Dark and light mode with equal rigor.
 
 **Before starting any design work, declare which Google Fonts are required and how to load them** (see `references/tokens.md` Section 1). Never assume fonts are already available.
