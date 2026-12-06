@@ -7,6 +7,7 @@ description: >-
 # Design Critique
 
 从易用性、信息层级和一致性三个维度，给出结构化、可落地、贴合当前设计阶段的设计反馈。
+
 从**易用性（Usability）**、**信息层级（Information Hierarchy）**和**一致性（Consistency）**三个维度，给出结构化、可落地、贴合当前设计阶段的反馈。
 
 ## 评审前准备
