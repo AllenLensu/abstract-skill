@@ -1,0 +1,4 @@
+interface:
+  display_name: "SemVer · 语义化版本"
+  short_description: "按 SemVer 2.0.0 判断、递增和校验版本"
+  brand_color: "#2563EB"

@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.14，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.15，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -23,6 +23,7 @@
 | [`stop-that-shit`](plugins/abstract-skill/skills/stop-that-shit) | 完成该完成的活，拦住臆测性防御和范围蔓延。触发：Stop That Shit、别乱加戏、别过度设计、别扩范围。 |
 | [`nothing-design`](plugins/abstract-skill/skills/nothing-design) | 仅在明确要求时应用 Nothing 设计系统。触发：Nothing style、Nothing design、/nothing-design、Nothing 风格、Nothing 设计、应用 Nothing 设计系统。 |
 | [`motion-web`](plugins/abstract-skill/skills/motion-web) | 以动效为先的创意建站与交互编排。触发：motion-web、motion first、animated landing、动效网页、动效建站、高手感动效。**许可**：CC BY-NC 4.0（署名 feitangyuan；非商用；见技能内 LICENSE）。 |
+| [`semver`](plugins/abstract-skill/skills/semver) | 按 SemVer 2.0.0 判断、递增和校验语义化版本。触发：SemVer、语义化版本、版本号、升级版本、发布版本、major/minor/patch、预发布版、build metadata。 |
 ## Installation
 
 ### Codex

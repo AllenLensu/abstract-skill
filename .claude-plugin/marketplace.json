@@ -1,7 +1,7 @@
 {
   "name": "abstract-skill",
   "description": "Personal skill plugins",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "owner": { "name": "Allen" },
   "plugins": [
     {
