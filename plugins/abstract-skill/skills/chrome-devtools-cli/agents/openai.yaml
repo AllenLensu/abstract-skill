@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chrome DevTools CLI · 命令行调试"
+  short_description: "用 chrome-devtools CLI 编写脚本或在终端里自动化浏览器"

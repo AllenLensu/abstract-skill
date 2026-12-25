@@ -1,0 +1,3 @@
+interface:
+  display_name: "Inspect in DevTools · DevTools 检查"
+  short_description: "在 Chrome DevTools UI 中展示目标、读取选中项并处理评论"
