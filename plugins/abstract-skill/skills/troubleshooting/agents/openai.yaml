@@ -1,0 +1,3 @@
+interface:
+  display_name: "Troubleshooting · 连接排障"
+  short_description: "排查 Chrome DevTools MCP 连接、启动与页面目标问题"

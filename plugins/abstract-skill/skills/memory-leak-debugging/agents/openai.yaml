@@ -1,0 +1,3 @@
+interface:
+  display_name: "Memory Leak Debugging · 内存泄漏调试"
+  short_description: "用 Chrome DevTools MCP 捕获、对比并分析堆快照以定位内存泄漏"
