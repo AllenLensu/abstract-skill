@@ -114,3 +114,22 @@ claude plugin install abstract-skill@abstract-skill
 ## 验收
 
 安装成功后，在对话里明确输入「abstract-skill 自检」，应得到：`abstract-skill OK`。
+
+## License
+
+本仓库原创框架、配置与原创技能采用 **MITNC-1.0**（`LicenseRef-MITNC-1.0`），属于 source-available 许可。全文见根目录 [`LICENSE`](LICENSE)。
+
+导入的第三方技能与配置仍适用各自原许可，不因根 `LICENSE` 改写。Chrome DevTools MCP 的来源与 BSD-3-Clause 声明见 [`plugins/abstract-skill/THIRD_PARTY_NOTICES.md`](plugins/abstract-skill/THIRD_PARTY_NOTICES.md)。
+
+| 导入内容 | 原许可 | 声明文件 |
+| :--- | :--- | :--- |
+| [`grill-me`](plugins/abstract-skill/skills/grill-me) | MIT | [`LICENSE`](plugins/abstract-skill/skills/grill-me/LICENSE) |
+| [`session-handoff`](plugins/abstract-skill/skills/session-handoff) | MIT | [`LICENSE`](plugins/abstract-skill/skills/session-handoff/LICENSE) |
+| [`lieflat-less-ai-tone`](plugins/abstract-skill/skills/lieflat-less-ai-tone) | MIT | [`LICENSE`](plugins/abstract-skill/skills/lieflat-less-ai-tone/LICENSE) |
+| [`motion-web`](plugins/abstract-skill/skills/motion-web) | CC BY-NC 4.0 | [`LICENSE`](plugins/abstract-skill/skills/motion-web/LICENSE) |
+| [`renwei-writing`](plugins/abstract-skill/skills/renwei-writing) | 双许可：个人/教育/开源免费；闭源或付费交付需商用许可 | [`LICENSE.md`](plugins/abstract-skill/skills/renwei-writing/LICENSE.md) |
+| [`nothing-design`](plugins/abstract-skill/skills/nothing-design) | MIT | 技能目录目前无 LICENSE 文件；上游 [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) |
+| [`stop-that-shit`](plugins/abstract-skill/skills/stop-that-shit) | MIT | 技能目录目前无 LICENSE 文件；上游 [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit) |
+| Chrome DevTools MCP 技能与 MCP 配置：[`a11y-debugging`](plugins/abstract-skill/skills/a11y-debugging)、[`chrome-devtools`](plugins/abstract-skill/skills/chrome-devtools)、[`chrome-devtools-cli`](plugins/abstract-skill/skills/chrome-devtools-cli)、[`cookie-debugging`](plugins/abstract-skill/skills/cookie-debugging)、[`debug-optimize-lcp`](plugins/abstract-skill/skills/debug-optimize-lcp)、[`inspect-in-devtools`](plugins/abstract-skill/skills/inspect-in-devtools)、[`memory-leak-debugging`](plugins/abstract-skill/skills/memory-leak-debugging)、[`troubleshooting`](plugins/abstract-skill/skills/troubleshooting) | BSD-3-Clause | 各技能目录 `LICENSE`、[`LICENSE.chrome-devtools-mcp`](plugins/abstract-skill/LICENSE.chrome-devtools-mcp)、[`THIRD_PARTY_NOTICES.md`](plugins/abstract-skill/THIRD_PARTY_NOTICES.md) |
+
+[`semver`](plugins/abstract-skill/skills/semver) 为本仓库原创技能，整理自 [SemVer 2.0.0](https://semver.org/lang/zh-CN/) 规范；该规范采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
