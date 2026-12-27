@@ -1,15 +1,7 @@
 {
   "name": "abstract-skill",
   "description": "Personal skills",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "author": { "name": "Allen" },
-  "logo": "assets/icon.png",
-  "mcpServers": {
-    "chrome-devtools": {
-      "command": "npx",
-      "args": [
-        "chrome-devtools-mcp@1.17.0"
-      ]
-    }
-  }
+  "logo": "assets/icon.png"
 }
