@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spring React · 弹簧微动效界面"
+  short_description: "按黑白灰分层与真实弹簧规范，实现训记风格的 React 微动效组件"
