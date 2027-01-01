@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.17，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.18，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -24,6 +24,7 @@
 | [`nothing-design`](plugins/abstract-skill/skills/nothing-design) | 仅在明确要求时应用 Nothing 设计系统。触发：Nothing style、Nothing design、/nothing-design、Nothing 风格、Nothing 设计、应用 Nothing 设计系统。 |
 | [`motion-web`](plugins/abstract-skill/skills/motion-web) | 以动效为先的创意建站与交互编排。触发：motion-web、motion first、animated landing、动效网页、动效建站、高手感动效。**许可**：CC BY-NC 4.0（署名 feitangyuan；非商用；见技能内 LICENSE）。 |
 | [`semver`](plugins/abstract-skill/skills/semver) | 按 SemVer 2.0.0 判断、递增和校验语义化版本。触发：SemVer、语义化版本、版本号、升级版本、发布版本、major/minor/patch、预发布版、build metadata。 |
+| [`bro`](plugins/abstract-skill/skills/bro) | 把上一条消息改写成更简单、没有术语的人话。触发：bro、/bro、说人话、用人话再说一遍、别用术语、讲简单点、plain language。 |
 
 ## Installation
 
@@ -120,5 +121,6 @@ claude plugin install abstract-skill@abstract-skill
 | [`renwei-writing`](plugins/abstract-skill/skills/renwei-writing) | 双许可：个人/教育/开源免费；闭源或付费交付需商用许可 | [`LICENSE.md`](plugins/abstract-skill/skills/renwei-writing/LICENSE.md) |
 | [`nothing-design`](plugins/abstract-skill/skills/nothing-design) | MIT | 技能目录目前无 LICENSE 文件；上游 [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) |
 | [`stop-that-shit`](plugins/abstract-skill/skills/stop-that-shit) | MIT | 技能目录目前无 LICENSE 文件；上游 [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit) |
+| [`bro`](plugins/abstract-skill/skills/bro) | MIT | [`LICENSE`](plugins/abstract-skill/skills/bro/LICENSE)；上游 [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/bro)，作者 Lauren Tan |
 
 [`semver`](plugins/abstract-skill/skills/semver) 为本仓库原创技能，整理自 [SemVer 2.0.0](https://semver.org/lang/zh-CN/) 规范；该规范采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
