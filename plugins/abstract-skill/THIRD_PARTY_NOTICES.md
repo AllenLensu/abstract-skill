@@ -15,6 +15,7 @@ only. Imported materials stay under the licenses named below.
 | `renwei-writing` | Dual license: free for personal, educational, and open-source use; commercial license required for closed-source or paid deliverables | [skills/renwei-writing/LICENSE.md](skills/renwei-writing/LICENSE.md) |
 | `nothing-design` | MIT | Skill directory currently has no LICENSE file. Upstream: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) |
 | `stop-that-shit` | MIT | Skill directory currently has no LICENSE file. `SKILL.md` declares `license: MIT`. Upstream: [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit) |
+| `bro` | MIT | [skills/bro/LICENSE](skills/bro/LICENSE). Upstream: [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/bro). Author: Lauren Tan |
 
 `semver` is original to this repository and cites the SemVer 2.0.0 specification,
 which is published under CC BY 3.0.

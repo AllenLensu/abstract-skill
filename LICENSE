@@ -143,6 +143,8 @@ Verified imported third-party materials in this repository:
   This skill directory currently has no LICENSE file.
 - stop-that-shit: MIT (imported from lennney/stop-that-shit). This skill
   directory currently has no LICENSE file; SKILL.md declares license: MIT.
+- bro: MIT (imported from cursor/plugins pstack; author Lauren Tan). See
+  plugins/abstract-skill/skills/bro/LICENSE
 
 The semver skill is original to this repository and cites the SemVer 2.0.0
 specification, which is published under CC BY 3.0.
