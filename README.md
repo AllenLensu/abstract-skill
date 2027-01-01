@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.20，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.21，用来在多台电脑上同步自己的技能。
 
 ## About
 

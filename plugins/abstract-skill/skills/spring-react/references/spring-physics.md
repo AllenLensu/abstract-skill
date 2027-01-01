@@ -114,7 +114,7 @@ function Segmented({ items, value, onChange, reduce }) {
 要点：
 
 - 胶囊放在按钮内部、文字下方，文字不跟着 `layout` 缩放变形。需要文字随胶囊走时，让文字保持独立不共享。
-- 测宽：训记分段导航按实测滑块位置与宽度。`layoutId` 会处理这件事；若自绘滑块，用 `getBoundingClientRect` 相对轨道取值。
+- 测宽：训记分段导航按实测滑块位置与宽度。`layoutId` 会处理这件事；若自绘滑块，用 `getBoundingClientRect` 相对轨道取值。CSS 降级用 `scaleX` 改视觉宽度时，基础宽度也用这次实测值，并按第 8 节补偿 `translateX`。
 - 减弱模式：`transition={{ duration: 0 }}`，胶囊直接出现在新位置。
 
 动态标签页的父容器宽度与白胶囊同步：
@@ -200,6 +200,7 @@ function StretchPill({ xTarget, reduce }) {
 - 拉伸上限大约 `scaleX` 1.12–1.20，`scaleY` 0.86–0.92。再大就像果冻，不像训记/视频里的质量感。
 - 落位后速度归零，形变自然回到 1。若需要更明显的「碰边挤压」，在到达目标后追加一次 `scaleX: 0.94` 再回 1，时长短于 120ms。
 - 变形轨道开关关闭时压的是轨道 `scaleY`，滑块保持圆形。
+- 零依赖 CSS 降级读不到实时速度。此时不要用固定时长的 `scaleX` / `scaleY` 关键帧伪造拉伸，改走第 8 节：纯位移 + 超调贝塞尔。
 
 ---
 
@@ -208,6 +209,7 @@ function StretchPill({ xTarget, reduce }) {
 加：旧数上滑出，新数从下入。减：旧数下滑出，新数从上入。
 
 ```tsx
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { springs } from "./springs";
 
@@ -217,13 +219,35 @@ const variants = {
   exit: (dir) => ({ y: dir > 0 ? -18 : 18, opacity: 0 }),
 };
 
+function widerLabel(a, b) {
+  const left = String(a);
+  const right = String(b);
+  return left.length >= right.length ? left : right;
+}
+
 function RollingNumber({ value, direction, reduce }) {
+  const prevRef = useRef(value);
+  const previous = prevRef.current;
+  const sizer = widerLabel(previous, value);
+
+  useEffect(() => {
+    prevRef.current = value;
+  }, [value]);
+
   if (reduce) {
     return <span className="num">{value}</span>;
   }
 
   return (
-    <span className="num-window">
+    <span
+      className="num-window"
+      style={{
+        width: `${Math.max(String(previous).length, String(value).length)}ch`,
+      }}
+    >
+      <span className="sizer" aria-hidden="true">
+        {sizer}
+      </span>
       <AnimatePresence custom={direction} initial={false} mode="popLayout">
         <motion.span
           key={value}
@@ -245,19 +269,30 @@ function RollingNumber({ value, direction, reduce }) {
 
 ```css
 .num-window {
-  display: inline-grid;
+  position: relative;
+  display: inline-block;
   overflow: hidden;
   font-variant-numeric: tabular-nums;
   height: 1.1em;
 }
+.num-window .sizer {
+  visibility: hidden;
+  display: inline-block;
+}
 .num {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 ```
 
 - `direction` 为 `+1` 或 `-1`，在点击加减时先更新方向再更新数值。
 - 窗口高度锁住，避免滚轮把行高撑开。
+- 窗口宽度：`mode="popLayout"` 会把离场数字拿出文档流，窗口不会随两位数变宽。示例里同时做了两件事，落地时至少做一件：窗口里放留在文档流中的隐藏 `.sizer`，内容取旧值与新值里更宽的那个；或把宽度写成 `max(旧数字位数, 新数字位数) ch`。两者都保持 `tabular-nums`。一位数到两位数（`9` → `10`）必须立刻变宽，不要等动画结束。
 - 视频 1 计数器在 0→1 时先弹出底块，再滚数字；视频 3 加号计数在展开时数字从上落入，之后加减再走滚轮。
+- CSS 降级必须同时写旧数字起始态，见第 8 节 `.num-window.prep .out`。
 
 底块弹出：
 
@@ -279,7 +314,7 @@ function RollingNumber({ value, direction, reduce }) {
 
 ## 7. 其他常用范式
 
-**搜索展开：** 同一容器 `animate={{ width }}`，描边用 SVG `pathLength` 或固定 `strokeWidth`。占位符在宽度接近终态后再淡入。
+**搜索展开：** 收起态控件本身就是描边圆环（宽高相等、圆角 `999px`），不要在圆角盒子里再套放大镜图标。同一容器 `animate={{ width }}` 把圆环拉成胶囊，描边用固定 `strokeWidth` 或 CSS `border`，全程等宽。占位符在宽度接近终态后再淡入。展开后焦点进入输入框；Esc 清空并收回；失焦且为空时收回。输入框的 `outline` / `border` / `box-shadow` 用更高权重关掉，外层不要再叠焦点 outline。底部搜索在 iOS 上只在搜索输入框聚焦时临时加可滚动余量，平时不要留这段底部空白；聚焦时滚到可见区域。完整降级脚本见第 8 节。
 
 **3D 加减翻转：**
 
@@ -305,7 +340,13 @@ function RollingNumber({ value, direction, reduce }) {
 
 ## 8. 零依赖 CSS 超调贝塞尔降级
 
-用于轻量静态页、邮件式预览、或明确不能加 `motion` 的运行时。能加依赖时仍走真实弹簧。
+用于轻量静态页、邮件式预览、或明确不能加 `motion` 的运行时（含不能导入 `motion/react` 的 Canvas / 沙盒）。能加依赖时仍走真实弹簧。宿主改写、反相主题 `data-grok-keep-colors`、以及移动端不要 `min-height: 100vh` / `position: sticky`，见 [SKILL.md 受限运行时 / Canvas 适配提示](../SKILL.md#受限运行时--canvas-适配提示)。
+
+允许动画的属性按控件分开，不要混用：
+
+- 共享胶囊、分段滑块、分页指示器、开关滑块：只动画 `transform`。唯一写法是 `translateX(...)`，需要改视觉宽度时再乘 `scaleX(...)`。禁止动画这些控件的 `left` / `width`。
+- 搜索框、加号计数：控件本身就是宽度展开，允许动画 `width`。
+- 速度拉伸：CSS 降级不做。滑块只做纯位移 + 超调贝塞尔，与 React 里 `useVelocity` 驱动的 `scaleX` / `scaleY` 形变不是同一套效果。禁止用固定时长关键帧伪造速度拉伸。
 
 ```css
 :root {
@@ -326,35 +367,225 @@ function RollingNumber({ value, direction, reduce }) {
 }
 
 .pill {
-  transition:
-    transform var(--dur-expand) var(--spring-expand),
-    width var(--dur-expand) var(--spring-expand);
-}
-
-.search {
-  transition: width var(--dur-expand) var(--spring-expand);
+  transform: translateX(var(--pill-x, 0px)) scaleX(var(--pill-sx, 1));
+  transform-origin: center;
+  transition: transform var(--dur-expand) var(--spring-expand);
 }
 ```
+
+共享胶囊位移补偿（选项宽度不相等时必做）：
+
+- `.pill` 的基础宽度用当前选项的实测宽度 `baseWidth`，不要用估出来的平均值。`scaleX` 会把两端圆角一起拉长，基础宽度越接近目标宽度，圆角变形越小。
+- 目标宽度 `targetWidth`，目标左缘 `targetLeft`（相对轨道）。`transform-origin: center` 时：
+
+```text
+--pill-sx = targetWidth / baseWidth
+--pill-x  = targetLeft - (baseWidth - targetWidth) / 2
+```
+
+- 推导：先按中心 `scaleX`，左缘会内收 `(baseWidth - targetWidth) / 2`，所以 `translateX` 要补回这一段。选项等宽时 `targetWidth = baseWidth`，`--pill-sx = 1`，`--pill-x = targetLeft`。
+- 胶囊若不是从轨道左缘 `0` 起排，先把布局左缘算进 `targetLeft`，不要再叠加一次未补偿的 `left`。
 
 CSS 降级做不到的部分要降预期：
 
 - 无法从当前速度接管，连点可能重启动画。
-- 共享胶囊用 FLIP 或直接改 `transform`，不要动画 `left`/`width` 除非该控件本身就是宽度展开（搜索框、加号计数）。
-- 数字滚轮用两个绝对定位的数字做 enter/exit，方向 class 切换 `translateY`。
+- 共享胶囊用上面的 `transform: translateX(...) scaleX(...)`，或 FLIP 后只改 `transform`。选项宽度不等时必须用上面的补偿公式。
+- 数字滚轮用两个绝对定位的数字做 enter/exit，方向 class 切换 `translateY`。必须同时写出旧数字的起始/离开位移和新数字的起始/终止位移。两个数字都绝对定位后，窗口不会随内容变宽，宽度要单独定。
 
-数字滚轮 CSS 示例：
+数字滚轮最小完整示例（加：旧数上滑出、新数从下入；减：方向相反）：
+
+```html
+<span class="num-window" aria-live="polite">
+  <span class="sizer" aria-hidden="true">2</span>
+  <span class="out">1</span>
+  <span class="in">2</span>
+</span>
+```
 
 ```css
-.num-window { position: relative; overflow: hidden; height: 1.1em; }
+.num-window {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.1em;
+  font-variant-numeric: tabular-nums;
+}
+.num-window .sizer {
+  visibility: hidden;
+  display: inline-block;
+}
 .num-window .out,
 .num-window .in {
-  transition: transform var(--dur-expand) var(--spring-expand),
-              opacity 160ms linear;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--dur-expand) var(--spring-expand),
+    opacity 160ms linear;
 }
+
+/* 静止：只显示当前数字 */
+.num-window:not(.up):not(.down) .out { display: none; }
+.num-window:not(.up):not(.down) .in { transform: translateY(0); opacity: 1; }
+
+/* 加：新数字起始在下方，终止回到窗口中央；旧数字向上离开 */
 .num-window.up .out { transform: translateY(-100%); opacity: 0; }
-.num-window.up .in { transform: translateY(0); }
+.num-window.up.prep .in { transform: translateY(100%); opacity: 0; transition: none; }
+.num-window.up:not(.prep) .in { transform: translateY(0); opacity: 1; }
+
+/* 减：新数字起始在上方，终止回到窗口中央；旧数字向下离开 */
 .num-window.down .out { transform: translateY(100%); opacity: 0; }
+.num-window.down.prep .in { transform: translateY(-100%); opacity: 0; transition: none; }
+.num-window.down:not(.prep) .in { transform: translateY(0); opacity: 1; }
+
+/* 预备帧：旧数字停在窗口中央。必须写在 .up/.down 的离开规则之后，否则同权重时旧数字会直接消失 */
+.num-window.prep .out { transform: translateY(0); opacity: 1; transition: none; }
 ```
+
+窗口宽度：`.out` 与 `.in` 都是绝对定位，窗口不会随两位数变宽。用文档流里的 `.sizer` 撑开，内容取旧值与新值里更宽的那个；动画结束后改成当前值。已知最大位数时，也可以写成 `width: Nch`，并保持 `tabular-nums`。
+
+切换顺序：把 `.sizer` 设成更宽的那个值，写入旧值到 `.out`、新值到 `.in`，加上 `up prep` 或 `down prep`，强制回流后去掉 `prep`。去掉 `prep` 后旧数字才从中央离开，新数字从起始位移过渡到 `translateY(0)`。若漏写 `.num-window.prep .out`，一加上 `.up` / `.down` 旧数字会直接消失。动画结束后把当前值留在窗口内，去掉 `.out`。
+
+搜索框展开 / 收起最小完整示例（圆环本身拉成输入框；宽度展开，允许动画 `width`；描边是输入控件例外）：
+
+```html
+<div class="page sr">
+  <div class="search" data-open="false">
+    <button type="button" class="search-toggle" aria-label="搜索" aria-expanded="false"></button>
+    <input type="search" placeholder="搜索" aria-label="搜索" tabindex="-1" />
+  </div>
+</div>
+```
+
+```css
+.page:has(.search input:focus) {
+  padding-bottom: max(40vh, 280px);
+}
+.search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+  outline: none;
+  transition: width var(--dur-expand) var(--spring-expand);
+}
+.search[data-open="true"] {
+  width: 220px;
+  padding: 0 14px;
+}
+.search-toggle {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.search-toggle::after {
+  content: "";
+  position: absolute;
+  width: 2.5px;
+  height: 10px;
+  right: 11px;
+  bottom: 10px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: top center;
+}
+.search[data-open="true"] .search-toggle {
+  display: none;
+}
+.sr .search,
+.sr .search:focus-within,
+.sr .search-toggle:focus-visible {
+  outline: none;
+}
+.sr .search input,
+.sr .search input:focus,
+.sr .search input:focus-visible {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  opacity: 0;
+  transition: opacity 160ms linear 80ms;
+}
+.sr .search[data-open="true"] input,
+.sr .search[data-open="true"] input:focus,
+.sr .search[data-open="true"] input:focus-visible {
+  width: 100%;
+  opacity: 1;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+```
+
+收起时 `44×44` 加 `border-radius: 999px`，控件本身就是放大镜圆环，手柄用 `::after` 画在圆环右下。展开时只拉宽这同一个圆环，手柄随按钮一起隐藏。不要再在圆圈里放一枚 SVG 放大镜。
+
+全局若写了 `.sr :focus-visible { outline: 2px solid ... }`，它会盖过单独的 `.search input { outline: none }`。上面把输入框规则写成 `.sr .search input:focus-visible`，权重更高，用来关掉 `outline`、`border`、`box-shadow`。外层 `.search` 与 `.search-toggle` 也不再叠焦点 outline，可见焦点就是胶囊描边本身。
+
+```js
+const pageSearch = document.querySelector(".search");
+const searchToggle = pageSearch.querySelector(".search-toggle");
+const searchInput = pageSearch.querySelector("input");
+
+function revealSearch() {
+  searchInput.scrollIntoView({ block: "center", inline: "nearest" });
+}
+
+function openSearch() {
+  pageSearch.dataset.open = "true";
+  searchToggle.setAttribute("aria-expanded", "true");
+  searchInput.tabIndex = 0;
+  searchInput.focus();
+  revealSearch();
+}
+
+function closeSearch() {
+  if (searchInput.value) return;
+  pageSearch.dataset.open = "false";
+  searchToggle.setAttribute("aria-expanded", "false");
+  searchInput.tabIndex = -1;
+}
+
+searchToggle.addEventListener("click", openSearch);
+searchToggle.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openSearch();
+  }
+});
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    searchInput.value = "";
+    closeSearch();
+    searchToggle.focus();
+  }
+});
+searchInput.addEventListener("focus", revealSearch);
+searchInput.addEventListener("blur", closeSearch);
+```
+
+展开：点击圆环，或在收起态按 Enter / Space，把 `data-open` 设为 `true` 并让输入框获得焦点。收起：Esc 清空并收回；失焦且内容为空时收回；有内容时保持展开。平时不要给 `.page` 加底部留白。只在搜索输入框聚焦时用 `.page:has(.search input:focus)` 临时加上 `padding-bottom: max(40vh, 280px)`，给 iOS 键盘留出可滚动空间；聚焦时 `scrollIntoView` 把输入框滚到可见区域。失焦后这段留白去掉。
 
 ---
 
