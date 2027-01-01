@@ -200,6 +200,7 @@ function StretchPill({ xTarget, reduce }) {
 - 拉伸上限大约 `scaleX` 1.12–1.20，`scaleY` 0.86–0.92。再大就像果冻，不像训记/视频里的质量感。
 - 落位后速度归零，形变自然回到 1。若需要更明显的「碰边挤压」，在到达目标后追加一次 `scaleX: 0.94` 再回 1，时长短于 120ms。
 - 变形轨道开关关闭时压的是轨道 `scaleY`，滑块保持圆形。
+- 零依赖 CSS 降级读不到实时速度。此时不要用固定时长的 `scaleX` / `scaleY` 关键帧伪造拉伸，改走第 8 节：纯位移 + 超调贝塞尔。
 
 ---
 
@@ -305,7 +306,13 @@ function RollingNumber({ value, direction, reduce }) {
 
 ## 8. 零依赖 CSS 超调贝塞尔降级
 
-用于轻量静态页、邮件式预览、或明确不能加 `motion` 的运行时。能加依赖时仍走真实弹簧。
+用于轻量静态页、邮件式预览、或明确不能加 `motion` 的运行时（含不能导入 `motion/react` 的 Canvas / 沙盒）。能加依赖时仍走真实弹簧。宿主改写与 sticky 验证见 [SKILL.md 受限运行时 / Canvas 适配提示](../SKILL.md#受限运行时--canvas-适配提示)。
+
+允许动画的属性按控件分开，不要混用：
+
+- 共享胶囊、分段滑块、分页指示器、开关滑块：只动画 `transform`。唯一写法是 `translateX(...)`，需要改视觉宽度时再乘 `scaleX(...)`。禁止动画这些控件的 `left` / `width`。
+- 搜索框、加号计数：控件本身就是宽度展开，允许动画 `width`。
+- 速度拉伸：CSS 降级不做。滑块只做纯位移 + 超调贝塞尔，与 React 里 `useVelocity` 驱动的 `scaleX` / `scaleY` 形变不是同一套效果。禁止用固定时长关键帧伪造速度拉伸。
 
 ```css
 :root {
@@ -326,35 +333,119 @@ function RollingNumber({ value, direction, reduce }) {
 }
 
 .pill {
-  transition:
-    transform var(--dur-expand) var(--spring-expand),
-    width var(--dur-expand) var(--spring-expand);
-}
-
-.search {
-  transition: width var(--dur-expand) var(--spring-expand);
+  transform: translateX(var(--pill-x, 0px)) scaleX(var(--pill-sx, 1));
+  transform-origin: center;
+  transition: transform var(--dur-expand) var(--spring-expand);
 }
 ```
 
 CSS 降级做不到的部分要降预期：
 
 - 无法从当前速度接管，连点可能重启动画。
-- 共享胶囊用 FLIP 或直接改 `transform`，不要动画 `left`/`width` 除非该控件本身就是宽度展开（搜索框、加号计数）。
-- 数字滚轮用两个绝对定位的数字做 enter/exit，方向 class 切换 `translateY`。
+- 共享胶囊用上面的 `transform: translateX(...) scaleX(...)`，或 FLIP 后只改 `transform`。
+- 数字滚轮用两个绝对定位的数字做 enter/exit，方向 class 切换 `translateY`。必须同时写出旧数字的离开位移和新数字的起始/终止位移。
 
-数字滚轮 CSS 示例：
+数字滚轮最小完整示例（加：旧数上滑出、新数从下入；减：方向相反）：
+
+```html
+<span class="num-window" aria-live="polite">
+  <span class="out">1</span>
+  <span class="in">2</span>
+</span>
+```
 
 ```css
-.num-window { position: relative; overflow: hidden; height: 1.1em; }
+.num-window {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.1em;
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
 .num-window .out,
 .num-window .in {
-  transition: transform var(--dur-expand) var(--spring-expand),
-              opacity 160ms linear;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--dur-expand) var(--spring-expand),
+    opacity 160ms linear;
 }
+
+/* 静止：只显示当前数字 */
+.num-window:not(.up):not(.down) .out { display: none; }
+.num-window:not(.up):not(.down) .in { transform: translateY(0); opacity: 1; }
+
+/* 加：新数字起始在下方，终止回到窗口中央；旧数字向上离开 */
 .num-window.up .out { transform: translateY(-100%); opacity: 0; }
-.num-window.up .in { transform: translateY(0); }
+.num-window.up.prep .in { transform: translateY(100%); opacity: 0; transition: none; }
+.num-window.up:not(.prep) .in { transform: translateY(0); opacity: 1; }
+
+/* 减：新数字起始在上方，终止回到窗口中央；旧数字向下离开 */
 .num-window.down .out { transform: translateY(100%); opacity: 0; }
+.num-window.down.prep .in { transform: translateY(-100%); opacity: 0; transition: none; }
+.num-window.down:not(.prep) .in { transform: translateY(0); opacity: 1; }
 ```
+
+切换顺序：写入新值到 `.in`，加上 `up prep` 或 `down prep`，强制回流后去掉 `prep`，让 `.in` 从起始位移过渡到 `translateY(0)`。动画结束后把当前值留在窗口内，去掉 `.out`。
+
+搜索框展开 / 收起最小完整示例（宽度展开，允许动画 `width`；描边是输入控件例外）：
+
+```html
+<label class="search" data-open="false">
+  <span class="search-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="M16 16l5 5"></path>
+    </svg>
+  </span>
+  <input type="search" placeholder="搜索" aria-label="搜索" />
+</label>
+```
+
+```css
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 2.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+  transition: width var(--dur-expand) var(--spring-expand);
+}
+.search[data-open="true"] {
+  width: 220px;
+}
+.search input {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  opacity: 0;
+  transition: opacity 160ms linear 80ms;
+}
+.search[data-open="true"] input {
+  width: 100%;
+  opacity: 1;
+}
+```
+
+展开：把 `data-open` 设为 `true` 并让输入框获得焦点。收起：失焦且内容为空时把 `data-open` 设回 `false`；有内容时保持展开。
 
 ---
 
