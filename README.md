@@ -2,7 +2,7 @@
 
 <img src="plugins/abstract-skill/assets/icon.png" alt="abstract-skill" width="128">
 
-个人 skill 插件市场，当前版本 1.0.18，用来在多台电脑上同步自己的技能。
+个人 skill 插件市场，当前版本 1.0.19，用来在多台电脑上同步自己的技能。
 
 ## About
 
@@ -25,6 +25,7 @@
 | [`motion-web`](plugins/abstract-skill/skills/motion-web) | 以动效为先的创意建站与交互编排。触发：motion-web、motion first、animated landing、动效网页、动效建站、高手感动效。**许可**：CC BY-NC 4.0（署名 feitangyuan；非商用；见技能内 LICENSE）。 |
 | [`semver`](plugins/abstract-skill/skills/semver) | 按 SemVer 2.0.0 判断、递增和校验语义化版本。触发：SemVer、语义化版本、版本号、升级版本、发布版本、major/minor/patch、预发布版、build metadata。 |
 | [`bro`](plugins/abstract-skill/skills/bro) | 把上一条消息改写成更简单、没有术语的人话。触发：bro、/bro、说人话、用人话再说一遍、别用术语、讲简单点、plain language。 |
+| [`unslop-ui`](plugins/abstract-skill/skills/unslop-ui) | 按 50 条规则检查并去掉界面的 AI 味。触发：去掉 AI 味、AI slop、廉价感、How to unslop your UI。改编整理自 gokhan @gkurttech 的公开分享：[Part 1](https://x.com/gkurttech/status/2136014514784989589)、[Part 2](https://x.com/gkurttech/status/2136422260567314558)、[Part 3](https://x.com/gkurttech/status/2137095387035128179)、[Part 4](https://x.com/gkurttech/status/2137453999968153607)、[Part 5](https://x.com/gkurttech/status/2137800281685471526)。 |
 
 ## Installation
 
