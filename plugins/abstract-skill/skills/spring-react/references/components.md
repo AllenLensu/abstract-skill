@@ -94,7 +94,7 @@
 - **展开：** 点击后圆环本身向左弹性拉伸成宽胶囊输入框；手柄无缝收入描边，全程描边等宽。过冲回弹后淡入占位符。
 - **收回：** 失焦且内容为空时，反向收回成放大镜。有内容时保持展开。Esc 清空并收回。Enter / Space 在收起态打开。
 - **焦点：** 页面若写了全局 `.sr :focus-visible { outline: ... }`，它的权重大于 `.search input { outline: none }`。手指点进输入框后会同时画出外层焦点圈、胶囊描边和输入框直角框。搜索输入框的 `outline`、`border`、`box-shadow` 必须用更高权重关掉，例如 `.sr .search input:focus-visible`。外层 `.search` 也不要再叠焦点 `outline`，展开后只保留胶囊描边。
-- **iOS 键盘：** 搜索在页面底部时，键盘弹起不会把页面顶上去，底部输入框会被挡住。页面底部留出可滚动余量（至少 `40vh` 或 `280px`），聚焦时把输入框 `scrollIntoView({ block: "center" })`。
+- **iOS 键盘：** 搜索在页面底部时，键盘弹起不会把页面顶上去，底部输入框会被挡住。平时不要加底部留白。只在搜索输入框聚焦时临时加上可滚动余量（至少 `40vh` 或 `280px`），例如 `.page:has(.search input:focus) { padding-bottom: max(40vh, 280px); }`，并把输入框 `scrollIntoView({ block: "center" })`。失焦后去掉这段留白。
 - **实现要点：** 用同一描边圆环做宽度拉伸，避免图标和输入框交叉淡化成两个物体。展开后焦点进入输入框。占位符用短词，如「搜索」。CSS 降级的完整 HTML/CSS/脚本见 [弹簧物理](spring-physics.md) 第 8 节。
 
 ### 6. 计数器

@@ -209,6 +209,7 @@ function StretchPill({ xTarget, reduce }) {
 加：旧数上滑出，新数从下入。减：旧数下滑出，新数从上入。
 
 ```tsx
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { springs } from "./springs";
 
@@ -218,13 +219,35 @@ const variants = {
   exit: (dir) => ({ y: dir > 0 ? -18 : 18, opacity: 0 }),
 };
 
+function widerLabel(a, b) {
+  const left = String(a);
+  const right = String(b);
+  return left.length >= right.length ? left : right;
+}
+
 function RollingNumber({ value, direction, reduce }) {
+  const prevRef = useRef(value);
+  const previous = prevRef.current;
+  const sizer = widerLabel(previous, value);
+
+  useEffect(() => {
+    prevRef.current = value;
+  }, [value]);
+
   if (reduce) {
     return <span className="num">{value}</span>;
   }
 
   return (
-    <span className="num-window">
+    <span
+      className="num-window"
+      style={{
+        width: `${Math.max(String(previous).length, String(value).length)}ch`,
+      }}
+    >
+      <span className="sizer" aria-hidden="true">
+        {sizer}
+      </span>
       <AnimatePresence custom={direction} initial={false} mode="popLayout">
         <motion.span
           key={value}
@@ -246,20 +269,28 @@ function RollingNumber({ value, direction, reduce }) {
 
 ```css
 .num-window {
-  display: inline-grid;
+  position: relative;
+  display: inline-block;
   overflow: hidden;
   font-variant-numeric: tabular-nums;
   height: 1.1em;
-  min-width: 1ch;
+}
+.num-window .sizer {
+  visibility: hidden;
+  display: inline-block;
 }
 .num {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 ```
 
 - `direction` 为 `+1` 或 `-1`，在点击加减时先更新方向再更新数值。
 - 窗口高度锁住，避免滚轮把行高撑开。
-- 窗口宽度：`inline-grid` 且数字在文档流里时，宽度会跟当前格子走。一旦改成绝对定位，或 `AnimatePresence` 的 `mode="popLayout"` 把离场数字拿出文档流，窗口就不会随两位数变宽。此时用隐藏 `.sizer` 撑开，或把宽度写成 `max(旧数字位数, 新数字位数) ch`，并保持 `tabular-nums`。一位数到两位数（`9` → `10`）必须立刻变宽，不要等动画结束。
+- 窗口宽度：`mode="popLayout"` 会把离场数字拿出文档流，窗口不会随两位数变宽。示例里同时做了两件事，落地时至少做一件：窗口里放留在文档流中的隐藏 `.sizer`，内容取旧值与新值里更宽的那个；或把宽度写成 `max(旧数字位数, 新数字位数) ch`。两者都保持 `tabular-nums`。一位数到两位数（`9` → `10`）必须立刻变宽，不要等动画结束。
 - 视频 1 计数器在 0→1 时先弹出底块，再滚数字；视频 3 加号计数在展开时数字从上落入，之后加减再走滚轮。
 - CSS 降级必须同时写旧数字起始态，见第 8 节 `.num-window.prep .out`。
 
@@ -283,7 +314,7 @@ function RollingNumber({ value, direction, reduce }) {
 
 ## 7. 其他常用范式
 
-**搜索展开：** 收起态控件本身就是描边圆环（宽高相等、圆角 `999px`），不要在圆角盒子里再套放大镜图标。同一容器 `animate={{ width }}` 把圆环拉成胶囊，描边用固定 `strokeWidth` 或 CSS `border`，全程等宽。占位符在宽度接近终态后再淡入。展开后焦点进入输入框；Esc 清空并收回；失焦且为空时收回。输入框的 `outline` / `border` / `box-shadow` 用更高权重关掉，外层不要再叠焦点 outline。底部搜索在 iOS 上要留可滚动余量，聚焦时滚到可见区域。完整降级脚本见第 8 节。
+**搜索展开：** 收起态控件本身就是描边圆环（宽高相等、圆角 `999px`），不要在圆角盒子里再套放大镜图标。同一容器 `animate={{ width }}` 把圆环拉成胶囊，描边用固定 `strokeWidth` 或 CSS `border`，全程等宽。占位符在宽度接近终态后再淡入。展开后焦点进入输入框；Esc 清空并收回；失焦且为空时收回。输入框的 `outline` / `border` / `box-shadow` 用更高权重关掉，外层不要再叠焦点 outline。底部搜索在 iOS 上只在搜索输入框聚焦时临时加可滚动余量，平时不要留这段底部空白；聚焦时滚到可见区域。完整降级脚本见第 8 节。
 
 **3D 加减翻转：**
 
@@ -429,7 +460,7 @@ CSS 降级做不到的部分要降预期：
 ```
 
 ```css
-.page {
+.page:has(.search input:focus) {
   padding-bottom: max(40vh, 280px);
 }
 .search {
@@ -554,7 +585,7 @@ searchInput.addEventListener("focus", revealSearch);
 searchInput.addEventListener("blur", closeSearch);
 ```
 
-展开：点击圆环，或在收起态按 Enter / Space，把 `data-open` 设为 `true` 并让输入框获得焦点。收起：Esc 清空并收回；失焦且内容为空时收回；有内容时保持展开。`.page` 的底部余量给 iOS 键盘留出可滚动空间；聚焦时 `scrollIntoView` 把输入框滚到可见区域。
+展开：点击圆环，或在收起态按 Enter / Space，把 `data-open` 设为 `true` 并让输入框获得焦点。收起：Esc 清空并收回；失焦且内容为空时收回；有内容时保持展开。平时不要给 `.page` 加底部留白。只在搜索输入框聚焦时用 `.page:has(.search input:focus)` 临时加上 `padding-bottom: max(40vh, 280px)`，给 iOS 键盘留出可滚动空间；聚焦时 `scrollIntoView` 把输入框滚到可见区域。失焦后这段留白去掉。
 
 ---
 
